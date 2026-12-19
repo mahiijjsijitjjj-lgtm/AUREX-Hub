@@ -1,0 +1,385 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>AUREX HUB | Premium Script</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+ --white:#fff;
+ --silver:#c8c8c8;
+ --muted:#888;
+ --glass:rgba(255,255,255,.055);
+ --border:rgba(255,255,255,.15);
+}
+
+body{
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:22px;
+ overflow-x:hidden;
+ color:white;
+ font-family:'Kanit',sans-serif;
+ background:
+ radial-gradient(ellipse at 15% 20%,#555 0%,transparent 35%),
+ radial-gradient(ellipse at 85% 75%,#333 0%,transparent 38%),
+ linear-gradient(135deg,#050505,#191919,#080808);
+}
+
+/* BACKGROUND LIGHT */
+
+.orb{
+ position:fixed;
+ width:320px;height:320px;
+ border-radius:50%;
+ filter:blur(100px);
+ opacity:.2;
+ pointer-events:none;
+ animation:float 9s ease-in-out infinite alternate;
+}
+.orb.one{background:#eee;top:-120px;left:-100px}
+.orb.two{background:#888;bottom:-150px;right:-100px;animation-delay:-4s}
+
+@keyframes float{
+ from{transform:translate(0,0)}
+ to{transform:translate(90px,60px)}
+}
+
+/* MAIN WINDOW */
+
+.window{
+ position:relative;
+ width:100%;
+ max-width:590px;
+ padding:1px;
+ border-radius:27px;
+ background:linear-gradient(135deg,#ffffff90,#ffffff10,#777,#ffffff40);
+ box-shadow:
+ 0 35px 100px #000b,
+ 0 0 45px #ffffff0b;
+ animation:appear .9s cubic-bezier(.2,.8,.2,1);
+}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(35px) scale(.96)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+.inner{
+ overflow:hidden;
+ border-radius:26px;
+ background:rgba(13,13,13,.88);
+ backdrop-filter:blur(35px);
+ -webkit-backdrop-filter:blur(35px);
+}
+
+/* HEADER */
+
+.header{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:19px 22px;
+ border-bottom:1px solid #ffffff13;
+ background:linear-gradient(120deg,#ffffff0d,transparent);
+}
+
+.dots{display:flex;gap:9px}
+.dot{
+ width:12px;height:12px;
+ border-radius:50%;
+ box-shadow:0 0 12px currentColor;
+}
+.red{background:#ff5f57;color:#ff5f57}
+.yellow{background:#febc2e;color:#febc2e}
+.green{background:#28c840;color:#28c840}
+
+.header-right{
+ display:flex;align-items:center;gap:8px;
+ font-size:10px;letter-spacing:2px;color:#aaa;
+}
+
+/* CONTENT */
+
+.content{padding:30px 25px}
+
+.brand{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ margin-bottom:24px;
+}
+
+.logo{
+ width:47px;height:47px;
+ display:flex;align-items:center;justify-content:center;
+ border-radius:15px;
+ font-size:21px;font-weight:700;
+ color:#111;
+ background:linear-gradient(135deg,#fff,#888,#eee);
+ box-shadow:0 0 25px #ffffff20;
+}
+
+.brand h1{
+ font-size:23px;
+ letter-spacing:2px;
+ font-weight:600;
+}
+
+.brand p{
+ color:#888;
+ font-size:11px;
+ letter-spacing:1px;
+}
+
+.label{
+ display:flex;
+ align-items:center;
+ gap:9px;
+ color:#aaa;
+ font-size:11px;
+ letter-spacing:2px;
+ margin-bottom:12px;
+}
+
+.label:before{
+ content:"";
+ width:18px;height:1px;
+ background:#eee;
+}
+
+/* CODE PANEL */
+
+.code-panel{
+ border:1px solid #ffffff20;
+ border-radius:17px;
+ overflow:hidden;
+ background:linear-gradient(145deg,#161616,#080808);
+ box-shadow:inset 0 1px #ffffff0b,0 15px 40px #0005;
+}
+
+.code-header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:14px 16px;
+ border-bottom:1px solid #ffffff12;
+ background:#ffffff05;
+}
+
+.file{
+ display:flex;align-items:center;gap:9px;
+ color:#ddd;font-size:11px;
+}
+
+.file-icon{
+ width:25px;height:25px;
+ border-radius:7px;
+ background:linear-gradient(135deg,#ddd,#777);
+ color:#111;
+ display:grid;place-items:center;
+ font-weight:bold;
+}
+
+.lang{
+ color:#aaa;
+ font-size:10px;
+ letter-spacing:1px;
+ padding:5px 10px;
+ border:1px solid #ffffff20;
+ border-radius:6px;
+}
+
+.code{
+ padding:23px 18px;
+ min-height:115px;
+ overflow-wrap:anywhere;
+ color:#e8e8e8;
+ font-family:'JetBrains Mono',monospace;
+ font-size:12px;
+ line-height:2;
+ user-select:text;
+}
+
+.code .fn{color:#d6d6d6}
+.code .url{color:#a8b9ca}
+
+/* COPY BUTTON */
+
+.copy{
+ position:relative;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:10px;
+ width:100%;
+ margin-top:19px;
+ padding:16px;
+ border:1px solid #ffffff80;
+ border-radius:13px;
+ color:#090909;
+ background:linear-gradient(110deg,#fff,#c6c6c6,#fff);
+ font-family:'Kanit',sans-serif;
+ font-size:14px;
+ font-weight:600;
+ letter-spacing:1px;
+ cursor:pointer;
+ overflow:hidden;
+ transition:.3s;
+ box-shadow:0 8px 30px #fff1;
+}
+
+.copy:hover{
+ transform:translateY(-3px);
+ box-shadow:0 12px 35px #fff3;
+}
+
+.copy:active{transform:scale(.98)}
+
+.copy svg{width:17px;height:17px}
+
+/* FOOTER */
+
+.footer{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:20px 25px;
+ border-top:1px solid #ffffff12;
+ color:#777;
+ font-size:10px;
+ letter-spacing:1px;
+}
+
+.footer span:last-child{color:#bbb}
+
+#toast{
+ position:fixed;
+ left:50%;bottom:35px;
+ transform:translate(-50%,20px);
+ opacity:0;
+ pointer-events:none;
+ padding:13px 23px;
+ border:1px solid #ffffff40;
+ border-radius:12px;
+ background:#eee;
+ color:#111;
+ font-size:13px;
+ box-shadow:0 10px 35px #0007;
+ transition:.3s;
+ z-index:10;
+ white-space:nowrap;
+}
+
+#toast.show{
+ opacity:1;
+ transform:translate(-50%,0);
+}
+
+@media(max-width:480px){
+ body{padding:15px}
+ .content{padding:24px 17px}
+ .header{padding:16px}
+ .footer{padding:17px}
+ .brand h1{font-size:20px}
+ .code{font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<div class="orb one"></div>
+<div class="orb two"></div>
+
+<main class="window">
+<div class="inner">
+
+<header class="header">
+ <div class="dots">
+  <span class="dot red"></span>
+  <span class="dot yellow"></span>
+  <span class="dot green"></span>
+ </div>
+ <div class="header-right">
+  <span>✦</span>
+  AUREX INTERFACE
+ </div>
+</header>
+
+<section class="content">
+
+ <div class="brand">
+  <div class="logo">A</div>
+  <div>
+   <h1>AUREX HUB</h1>
+   <p>PREMIUM SCRIPT CENTER</p>
+  </div>
+ </div>
+
+ <div class="label">SCRIPT DISPLAY</div>
+
+ <div class="code-panel">
+  <div class="code-header">
+   <div class="file">
+    <div class="file-icon">L</div>
+    <span>Script.lua</span>
+   </div>
+   <span class="lang">LUAU</span>
+  </div>
+
+  <div class="code" id="script"><span class="fn">loadstring</span>(game:HttpGet(<span class="url">"https://raw.githubusercontent.com/mahiijjsijitjjj-lgtm/AUREX-Hub-6hh/refs/heads/main/Mm.lua"</span>))()</div>
+ </div>
+
+ <button class="copy" onclick="copyScript()">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+   <rect x="8" y="8" width="12" height="12" rx="2"/>
+   <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>
+  </svg>
+  COPY SCRIPT
+ </button>
+
+</section>
+
+<footer class="footer">
+ <span>AUREX HUB © 2026</span>
+ <span>PREMIUM EXPERIENCE</span>
+</footer>
+
+</div>
+</main>
+
+<div id="toast">คัดลอกสคริปต์สำเร็จ</div>
+
+<script>
+async function copyScript(){
+ const code='loadstring(game:HttpGet("https://raw.githubusercontent.com/mahiijjsijitjjj-lgtm/AUREX-Hub-6hh/refs/heads/main/Mm.lua"))()';
+ const toast=document.getElementById('toast');
+
+ try{
+  await navigator.clipboard.writeText(code);
+ }catch(e){
+  const el=document.createElement('textarea');
+  el.value=code;
+  el.style.position='fixed';
+  el.style.opacity='0';
+  document.body.appendChild(el);
+  el.select();
+  document.execCommand('copy');
+  el.remove();
+ }
+
+ toast.classList.add('show');
+ setTimeout(()=>toast.classList.remove('show'),2000);
+}
+</script>
+
+</body>
+</html>
